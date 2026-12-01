@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "AOA prototype: Aggregate-Only Access for Homomorphic IoT Data"
+type: software
+authors:
+  - family-names: Riad
+    given-names: Khaled
+    email: kriad@kfu.edu.sa
+    affiliation: "Computer Science Department, College of Computer Sciences & Information Technology, King Faisal University, Al-Ahsa, 31982, Saudi Arabia"
+license: MIT
+date-released: 2026-11-26

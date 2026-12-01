@@ -1,0 +1,224 @@
+{
+ "device": [
+  {
+   "name": "P1",
+   "n": 4096,
+   "logq": 108,
+   "enc_ms": 2.140638000071249,
+   "enc_sd": 0.2838849981507225,
+   "digest_ms": 0.1486125000269567,
+   "tag_ms": 0.48570749999043983,
+   "ct_bytes": 110592
+  },
+  {
+   "name": "P2",
+   "n": 8192,
+   "logq": 216,
+   "enc_ms": 8.950677999962409,
+   "enc_sd": 0.6992808405151973,
+   "digest_ms": 0.7216550000066491,
+   "tag_ms": 2.1600615000352263,
+   "ct_bytes": 442368
+  }
+ ],
+ "noise": [
+  {
+   "Nc": 1,
+   "max": 1481,
+   "std": 408.70902901661174,
+   "ok": true
+  },
+  {
+   "Nc": 16,
+   "max": 6245,
+   "std": 1628.7080007470586,
+   "ok": true
+  },
+  {
+   "Nc": 64,
+   "max": 14291,
+   "std": 3225.235400314238,
+   "ok": true
+  },
+  {
+   "Nc": 256,
+   "max": 24584,
+   "std": 6538.220007619671,
+   "ok": true
+  },
+  {
+   "Nc": 1024,
+   "max": 49061,
+   "std": 12881.718572809626,
+   "ok": true
+  },
+  {
+   "Nc": 4096,
+   "max": 99571,
+   "std": 26266.478693596735,
+   "ok": true
+  }
+ ],
+ "authority": [
+  {
+   "k": 8,
+   "verify_ms": 2.084539000065888,
+   "sum_ms": 0.4731430000219916,
+   "pd_ms": 2.076564000049075,
+   "total_ms": 4.808120000006966,
+   "total_sd": 0.7878097173853563,
+   "combine_ms": 0.21903500010012067,
+   "ok": true,
+   "xfer_bytes": 884992
+  },
+  {
+   "k": 16,
+   "verify_ms": 3.9058539999814457,
+   "sum_ms": 0.7669499999565232,
+   "pd_ms": 1.5740619999178307,
+   "total_ms": 6.03783199994723,
+   "total_sd": 0.40235632701426455,
+   "combine_ms": 0.23049700007504725,
+   "ok": true,
+   "xfer_bytes": 1769984
+  },
+  {
+   "k": 32,
+   "verify_ms": 6.903786999941985,
+   "sum_ms": 1.1232570000174746,
+   "pd_ms": 1.1783779999632316,
+   "total_ms": 10.877736999987064,
+   "total_sd": 0.7105809757056122,
+   "combine_ms": 0.29163499993956066,
+   "ok": true,
+   "xfer_bytes": 3539968
+  },
+  {
+   "k": 64,
+   "verify_ms": 13.927933999980269,
+   "sum_ms": 2.472806000014316,
+   "pd_ms": 1.1094290000528417,
+   "total_ms": 18.566601999964405,
+   "total_sd": 1.9766100410710399,
+   "combine_ms": 0.2537839999376956,
+   "ok": true,
+   "xfer_bytes": 7079936
+  },
+  {
+   "k": 128,
+   "verify_ms": 22.338460000014493,
+   "sum_ms": 4.569138999954703,
+   "pd_ms": 0.8894469999631838,
+   "total_ms": 28.193124999916108,
+   "total_sd": 0.4390392672685434,
+   "combine_ms": 0.24375700002110534,
+   "ok": true,
+   "xfer_bytes": 14159872
+  },
+  {
+   "k": 256,
+   "verify_ms": 44.686109000053875,
+   "sum_ms": 9.435799000016232,
+   "pd_ms": 1.000296000029266,
+   "total_ms": 58.24905300005412,
+   "total_sd": 0.9741902900558737,
+   "combine_ms": 0.262987999917641,
+   "ok": true,
+   "xfer_bytes": 28319744
+  },
+  {
+   "k": 512,
+   "verify_ms": 93.31490099998518,
+   "sum_ms": 19.933707999939543,
+   "pd_ms": 0.946503000022858,
+   "total_ms": 115.29724299998634,
+   "total_sd": 0.4871774783640767,
+   "combine_ms": 0.33088199995745526,
+   "ok": true,
+   "xfer_bytes": 56639488
+  },
+  {
+   "k": 1024,
+   "verify_ms": 192.6290889999791,
+   "sum_ms": 37.781352000024526,
+   "pd_ms": 1.0098430000198277,
+   "total_ms": 224.4444810000914,
+   "total_sd": 13.802670999813781,
+   "combine_ms": 0.25920399991719023,
+   "ok": true,
+   "xfer_bytes": 113278976
+  }
+ ],
+ "policy_tests": [
+  [
+   "valid cell cohort",
+   "ACCEPTED"
+  ],
+  [
+   "single device (k=1) request",
+   "rejected: cohort mismatch"
+  ],
+  [
+   "subset of a cell (k-1 devices)",
+   "rejected: cohort mismatch"
+  ],
+  [
+   "cohort not in the tree",
+   "rejected: node not in tree"
+  ],
+  [
+   "reader without ACL entry",
+   "rejected: reader not authorised"
+  ],
+  [
+   "forged tag on one ciphertext",
+   "rejected: bad tag"
+  ],
+  [
+   "modified ciphertext (1 bit)",
+   "rejected: bad tag"
+  ],
+  [
+   "duplicated device ciphertext (weight 2)",
+   "rejected: duplicate device"
+  ],
+  [
+   "replay of epoch-5 tags in epoch 6",
+   "rejected: bad tag"
+  ],
+  [
+   "valid root request (256 devices)",
+   "ACCEPTED"
+  ]
+ ],
+ "M": [
+  {
+   "M": 1,
+   "per_auth_ms": 16.108364000047004,
+   "combine_ms": 0.16196000001400535,
+   "ok": true,
+   "resp_bytes": 55296
+  },
+  {
+   "M": 3,
+   "per_auth_ms": 15.945387666685443,
+   "combine_ms": 0.25402700009635737,
+   "ok": true,
+   "resp_bytes": 165888
+  },
+  {
+   "M": 5,
+   "per_auth_ms": 17.25910360000853,
+   "combine_ms": 0.4380859999173481,
+   "ok": true,
+   "resp_bytes": 276480
+  },
+  {
+   "M": 7,
+   "per_auth_ms": 16.257454571457078,
+   "combine_ms": 0.5188450001014644,
+   "ok": true,
+   "resp_bytes": 387072
+  }
+ ]
+}
